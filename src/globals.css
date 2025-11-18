@@ -1,0 +1,657 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Claymorphism Design System */
+:root {
+  /* New Color Palette */
+  --clay-primary: #1a4161;
+  --clay-secondary: #134766;
+  --clay-accent: #fff3d2;
+  
+  /* Text Colors */
+  --text-primary: #1a4161;
+  --text-secondary: #134766;
+  --text-light: #fff3d2;
+  
+  /* Shadow System */
+  --shadow-sm: 4px 4px 8px rgba(26, 65, 97, 0.1), -4px -4px 8px rgba(255, 255, 255, 0.8);
+  --shadow-md: 8px 8px 16px rgba(26, 65, 97, 0.15), -8px -8px 16px rgba(255, 255, 255, 0.8);
+  --shadow-lg: 12px 12px 24px rgba(26, 65, 97, 0.2), -12px -12px 24px rgba(255, 255, 255, 0.9);
+  --shadow-xl: 16px 16px 32px rgba(26, 65, 97, 0.25), -16px -16px 32px rgba(255, 255, 255, 1);
+  
+  /* Inset Shadows */
+  --shadow-inset: inset 4px 4px 8px rgba(26, 65, 97, 0.1), inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+  --shadow-pressed: inset 6px 6px 12px rgba(26, 65, 97, 0.15), inset -2px -2px 6px rgba(255, 255, 255, 0.6);
+  
+  /* Glow Effects */
+  --glow-soft: 0 0 20px rgba(17, 119, 182, 0.4), 0 0 40px rgba(19, 71, 102, 0.3);
+  --glow-medium: 0 0 30px rgba(17, 119, 182, 0.5), 0 0 50px rgba(19, 71, 102, 0.4);
+  --glow-strong: 0 0 40px rgba(17, 119, 182, 0.6), 0 0 60px rgba(19, 71, 102, 0.5);
+}
+
+.dark {
+  --clay-primary: #134766;
+  --clay-secondary: #1a4161;
+  --clay-accent: #fff3d2;
+
+  --text-primary: #fff3d2;
+  --text-secondary: #fff3d2;
+  --text-light: #1a4161;
+
+  --shadow-sm: 4px 4px 8px rgba(0, 0, 0, 0.3), -4px -4px 8px rgba(26, 65, 97, 0.1);
+  --shadow-md: 8px 8px 16px rgba(0, 0, 0, 0.4), -8px -8px 16px rgba(26, 65, 97, 0.15);
+  --shadow-lg: 12px 12px 24px rgba(0, 0, 0, 0.5), -12px -12px 24px rgba(26, 65, 97, 0.2);
+  --shadow-xl: 16px 16px 32px rgba(0, 0, 0, 0.6), -16px -16px 32px rgba(26, 65, 97, 0.25);
+
+  --shadow-inset: inset 4px 4px 8px rgba(0, 0, 0, 0.3), inset -4px -4px 8px rgba(26, 65, 97, 0.1);
+  --shadow-pressed: inset 6px 6px 12px rgba(0, 0, 0, 0.4), inset -2px -2px 6px rgba(26, 65, 97, 0.15);
+
+  --glow-soft: 0 0 20px rgba(17, 119, 182, 0.6), 0 0 40px rgba(19, 71, 102, 0.5);
+  --glow-medium: 0 0 30px rgba(17, 119, 182, 0.7), 0 0 50px rgba(19, 71, 102, 0.6);
+  --glow-strong: 0 0 40px rgba(17, 119, 182, 0.8), 0 0 60px rgba(19, 71, 102, 0.7);
+}
+
+/* Base text colors */
+body {
+  color: var(--text-primary);
+}
+
+/* Core Clay Components */
+.clay-surface {
+  background: rgba(255, 243, 210, 0.95);
+  box-shadow: var(--shadow-md), inset 1px 1px 2px rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: var(--text-primary);
+}
+
+.dark .clay-surface {
+  background: rgba(26, 65, 97, 0.95);
+  box-shadow: var(--shadow-md), inset 1px 1px 2px rgba(255, 243, 210, 0.1);
+  color: var(--text-primary);
+}
+
+.clay-card {
+  @apply clay-surface rounded-3xl;
+  border: 1px solid rgba(26, 65, 97, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.clay-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0.8;
+}
+
+.clay-card:hover {
+  box-shadow: 
+    0 12px 32px rgba(26, 65, 97, 0.4),
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 2px rgba(0, 0, 0, 0.1),
+    var(--glow-strong);
+  transform: translateY(-4px);
+  border-color: rgba(26, 65, 97, 0.3);
+}
+
+/* Enhanced Glossy Effect */
+.glossy {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 8px 16px rgba(26, 65, 97, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.glossy::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transition: all 0.6s ease;
+}
+
+.glossy:hover::before {
+  left: 100%;
+}
+
+.glossy:hover {
+  box-shadow: 
+    0 16px 32px rgba(26, 65, 97, 0.5),
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 2px rgba(0, 0, 0, 0.1),
+    var(--glow-strong);
+}
+
+@keyframes shine {
+  0%, 100% { left: -100%; }
+  50% { left: 100%; }
+}
+
+.clay-button {
+  background: linear-gradient(135deg, #1a4161 0%, #134766 100%) !important;
+  box-shadow: 
+    0 8px 16px rgba(26, 65, 97, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.1) !important;
+  border: none !important;
+  color: #fff3d2 !important;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  font-medium: medium;
+}
+
+.clay-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+  border-radius: inherit;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.clay-button::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), transparent 40%, rgba(255, 255, 255, 0.1));
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.clay-button:hover::after {
+  opacity: 1;
+}
+
+.clay-button:hover {
+  transform: translateY(-3px) scale(1.02);
+  opacity: 0.95;
+  box-shadow: 
+    0 16px 40px rgba(26, 65, 97, 0.6),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.15),
+    var(--glow-strong) !important;
+}
+
+.clay-button:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 
+    inset 0 6px 12px rgba(26, 65, 97, 0.4),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.2) !important;
+}
+
+.clay-button:focus-visible {
+  outline: none;
+  ring: 1px;
+}
+
+.clay-button:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.clay-button svg {
+  pointer-events: none;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.clay-input {
+  @apply clay-surface rounded-2xl;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  color: var(--text-primary);
+}
+
+.clay-input:focus {
+  border-color: #1a4161;
+  box-shadow: var(--shadow-md), var(--glow-soft);
+  transform: translateY(-1px);
+}
+
+.clay-badge {
+  background: rgba(26, 65, 97, 0.2);
+  box-shadow: var(--shadow-sm), inset 1px 1px 2px rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  color: var(--text-primary);
+}
+
+.clay-badge:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md), var(--glow-soft);
+}
+
+/* Pressed State */
+.clay-pressed {
+  box-shadow: var(--shadow-pressed);
+  transform: scale(0.98);
+}
+
+/* Elevated State */
+.clay-elevated {
+  box-shadow: var(--shadow-xl), var(--glow-strong);
+  transform: translateY(-4px);
+}
+
+/* ===================================
+   UNIVERSAL GLOSSY BUTTON SYSTEM
+   =================================== */
+
+/* Base glossy effect for ALL buttons */
+button,
+.btn,
+.button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+a.button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Top reflection gradient (30% height) */
+button::before,
+.btn::before,
+.button::before,
+[role="button"]::before,
+input[type="button"]::before,
+input[type="submit"]::before,
+a.button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* Inner glow effect */
+button::after,
+.btn::after,
+.button::after,
+[role="button"]::after,
+input[type="button"]::after,
+input[type="submit"]::after,
+a.button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 60%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+/* Hover state: enhanced shine + lift */
+button:hover,
+.btn:hover,
+.button:hover,
+[role="button"]:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+a.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 8px 20px rgba(0, 0, 0, 0.25),
+    inset 0 2px 3px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.15);
+  filter: drop-shadow(0 0 16px rgba(26, 65, 97, 0.6)) drop-shadow(0 0 28px rgba(19, 71, 102, 0.5));
+}
+
+button:hover::before,
+.btn:hover::before,
+.button:hover::before,
+[role="button"]:hover::before,
+input[type="button"]:hover::before,
+input[type="submit"]:hover::before,
+a.button:hover::before {
+  opacity: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+}
+
+button:hover::after,
+.btn:hover::after,
+.button:hover::after,
+[role="button"]:hover::after,
+input[type="button"]:hover::after,
+input[type="submit"]:hover::after,
+a.button:hover::after {
+  opacity: 1;
+}
+
+/* Active (pressed) state: reduced shine + darker */
+button:active,
+.btn:active,
+.button:active,
+[role="button"]:active,
+input[type="button"]:active,
+input[type="submit"]:active,
+a.button:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 
+    inset 0 4px 8px rgba(0, 0, 0, 0.25),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.15);
+}
+
+button:active::before,
+.btn:active::before,
+.button:active::before,
+[role="button"]:active::before,
+input[type="button"]:active::before,
+input[type="submit"]:active::before,
+a.button:active::before {
+  opacity: 0.3;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    transparent 50%
+  );
+}
+
+button:active::after,
+.btn:active::after,
+.button:active::after,
+[role="button"]:active::after,
+input[type="button"]:active::after,
+input[type="submit"]:active::after,
+a.button:active::after {
+  opacity: 0;
+}
+
+/* Icon buttons - smaller glossy effect */
+button[class*="icon"],
+.btn-icon,
+button:has(svg:only-child) {
+  border-radius: 0.75rem;
+}
+
+button[class*="icon"]::before,
+.btn-icon::before,
+button:has(svg:only-child)::before {
+  height: 40%;
+}
+
+/* Floating action buttons */
+button[class*="float"],
+.btn-floating,
+.floating-button {
+  border-radius: 50%;
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 3px rgba(255, 255, 255, 0.4);
+}
+
+button[class*="float"]:hover,
+.btn-floating:hover,
+.floating-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 12px 24px rgba(0, 0, 0, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+/* Ensure child content is above pseudo-elements */
+button > *,
+.btn > *,
+.button > *,
+[role="button"] > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Secondary/tertiary button variants - lighter glossy */
+button[class*="secondary"],
+button[class*="tertiary"],
+button[class*="outline"],
+.btn-secondary,
+.btn-tertiary,
+.btn-outline {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+button[class*="secondary"]::before,
+button[class*="tertiary"]::before,
+button[class*="outline"]::before,
+.btn-secondary::before,
+.btn-tertiary::before,
+.btn-outline::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+}
+
+/* Link-styled buttons */
+a:hover,
+.cursor-pointer:hover {
+  filter: drop-shadow(0 0 12px rgba(26, 65, 97, 0.5)) drop-shadow(0 0 20px rgba(19, 71, 102, 0.4));
+  transition: filter 0.3s ease;
+}
+
+/* Smooth Transitions */
+* {
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Glow Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: var(--shadow-md), var(--glow-soft);
+  }
+  50% {
+    box-shadow: var(--shadow-lg), var(--glow-medium);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Interactive States */
+.interactive-clay {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.interactive-clay:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), var(--glow-medium);
+  filter: drop-shadow(0 0 15px rgba(26, 65, 97, 0.6)) drop-shadow(0 0 25px rgba(19, 71, 102, 0.5));
+}
+
+.interactive-clay:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: var(--shadow-pressed);
+}
+
+/* Smooth Page Transitions */
+.page-transition {
+  animation: fadeInUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Haptic Feedback Simulation */
+@keyframes haptic {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.97); }
+}
+
+.haptic-feedback:active {
+  animation: haptic 0.1s ease;
+}
+
+/* Ambient Glow */
+.ambient-glow {
+  position: relative;
+}
+
+.ambient-glow::after {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle at center, rgba(26, 65, 97, 0.25), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ambient-glow:hover::after {
+  opacity: 1;
+}
+
+/* Enhanced Event Card Glow */
+.event-card-glow {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.event-card-glow:hover {
+  box-shadow: 
+    0 20px 48px rgba(26, 65, 97, 0.5),
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 2px rgba(0, 0, 0, 0.1),
+    var(--glow-strong);
+  filter: drop-shadow(0 0 24px rgba(26, 65, 97, 0.6)) drop-shadow(0 0 40px rgba(19, 71, 102, 0.5));
+}
+
+/* Scroll Behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 243, 210, 0.5);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #1a4161, #134766);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #134766, #1a4161);
+  box-shadow: var(--shadow-md), var(--glow-soft);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  button:hover,
+  a:hover,
+  [role="button"]:hover,
+  .cursor-pointer:hover {
+    filter: none;
+  }
+}
+
+/* Focus Styles */
+:focus-visible {
+  outline: 3px solid #1a4161;
+  outline-offset: 3px;
+  border-radius: 12px;
+  box-shadow: var(--glow-soft);
+}
