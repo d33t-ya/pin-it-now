@@ -1,5 +1,5 @@
 # Pin It Now 📍
-###URL: http://gopinitnow.com
+### URL: http://gopinitnow.com
 A live, full-stack AI event discovery platform that centralizes local family-friendly events by location — because finding out what's happening near you shouldn't require checking five different websites.
 
 > **Status: Live and deployed** via Cloudflare + Base44
